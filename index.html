@@ -1,0 +1,106 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tennis Session Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    h2 {
+      text-align: center;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .results {
+      margin-top: 15px;
+      font-size: 14px;
+    }
+    .results p {
+      margin: 6px 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Tennis Tracker</h2>
+
+  <input type="number" id="totalSessions" placeholder="Total Sessions">
+  <input type="number" id="usedSessions" placeholder="Sessions Used">
+  <input type="number" id="totalDays" placeholder="Total Days">
+  <input type="number" id="daysElapsed" placeholder="Days Passed">
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="results">
+    <p>Sessions Left: <span id="sessionsLeft">0</span></p>
+    <p>Days Left: <span id="daysLeft">0</span></p>
+    <p>Money Spent: E<span id="moneySpent">0</span></p>
+    <p>Money Remaining: E<span id="moneyRemaining">0</span></p>
+    <p>Monthly Cost: E<span id="monthlyCost">0</span></p>
+  </div>
+</div>
+
+<script>
+function calculate() {
+  const totalSessions = Number(document.getElementById("totalSessions").value) || 0;
+  const usedSessions = Number(document.getElementById("usedSessions").value) || 0;
+  const totalDays = Number(document.getElementById("totalDays").value) || 0;
+  const daysElapsed = Number(document.getElementById("daysElapsed").value) || 0;
+
+  const sessionsLeft = Math.max(totalSessions - usedSessions, 0);
+  const daysLeft = Math.max(totalDays - daysElapsed, 0);
+
+  const moneySpent = usedSessions * 100;
+  const moneyRemaining = sessionsLeft * 100;
+
+  let monthlyCost = 0;
+  if (daysElapsed > 0) {
+    monthlyCost = (moneySpent / daysElapsed) * 30;
+  }
+
+  document.getElementById("sessionsLeft").textContent = sessionsLeft;
+  document.getElementById("daysLeft").textContent = daysLeft;
+  document.getElementById("moneySpent").textContent = moneySpent;
+  document.getElementById("moneyRemaining").textContent = moneyRemaining;
+  document.getElementById("monthlyCost").textContent = Math.round(monthlyCost);
+}
+</script>
+
+</body>
+</html>
+```
